@@ -2,13 +2,22 @@
   "name": "mandate",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test-features.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "test:features": "node scripts/test-features.mjs"
   },
   "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
+    "lucide-react": "^1.78.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -20,7 +29,11 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "playwright": "^1.65.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "overrides": {
+    "ws": "^8.23.0"
   }
 }
