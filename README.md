@@ -317,29 +317,98 @@ Unused SQLite, Drizzle, animation, schema-validation, and direct Viem dependenci
 ## Repository map
 
 ```text
-src/
-  app/
-    [slug]/page.tsx                 Public product, security, and policy pages
-    api/purchases/evaluate/route.ts Fail-closed purchase evaluation endpoint
-    app/                            Workspace routes with unconfigured states
-    globals.css                     Responsive visual system
-    layout.tsx                      Metadata and root layout
-    page.tsx                         Product landing page
-  lib/altana/adapter.ts              Altana adapter boundary; no live session lookup
-  server/policies/evaluatePurchase.ts Pure deterministic policy helper
-docs/
-  DESIGN_REFERENCES.md
-  screenshots/                       Screenshots of the unconfigured workspace
-scripts/
-  capture-screenshots.mjs
-  test-features.mjs
-.github/workflows/ci.yml             CI quality and browser checks
-CONTRIBUTING.md
-CODE_OF_CONDUCT.md
-SECURITY.md
-PRIVACY.md
-LICENSE
+mandate/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── docs/
+│   ├── DESIGN_REFERENCES.md
+│   └── screenshots/
+│       ├── 01-landing.png
+│       ├── 02-product.png
+│       ├── 03-how-it-works.png
+│       ├── 04-security.png
+│       ├── 05-developers.png
+│       ├── 06-app-dashboard.png
+│       ├── 07-purchases.png
+│       ├── 08-new-purchase.png
+│       ├── 09-purchase-detail.png
+│       ├── 10-suppliers.png
+│       ├── 11-add-supplier.png
+│       ├── 12-policies.png
+│       ├── 13-new-policy.png
+│       ├── 14-agent.png
+│       ├── 15-permissions.png
+│       ├── 16-activity.png
+│       └── 17-settings.png
+├── public/
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+├── scripts/
+│   ├── capture-screenshots.mjs
+│   └── test-features.mjs
+├── src/
+│   ├── app/
+│   │   ├── [slug]/
+│   │   │   └── page.tsx
+│   │   ├── api/
+│   │   │   └── purchases/
+│   │   │       └── evaluate/
+│   │   │           └── route.ts
+│   │   ├── app/
+│   │   │   ├── activity/
+│   │   │   │   └── page.tsx
+│   │   │   ├── agent/
+│   │   │   │   └── page.tsx
+│   │   │   ├── permissions/
+│   │   │   │   └── page.tsx
+│   │   │   ├── policies/
+│   │   │   │   ├── new/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── purchases/
+│   │   │   │   ├── [id]/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── new/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── settings/
+│   │   │   │   └── page.tsx
+│   │   │   ├── suppliers/
+│   │   │   │   ├── new/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
+│   │   ├── favicon.ico
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── lib/
+│   │   └── altana/
+│   │       └── adapter.ts
+│   └── server/
+│       └── policies/
+│           └── evaluatePurchase.ts
+├── .gitignore
+├── AGENTS.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── eslint.config.mjs
+├── LICENSE
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── PRIVACY.md
+├── README.md
+├── SECURITY.md
+└── tsconfig.json
 ```
+
+Generated directories such as `node_modules/` and `.next/` are excluded.
 
 ## Requirements
 
