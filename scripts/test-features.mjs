@@ -21,6 +21,14 @@ await check("Landing navigation", async () => {
   await page.getByText("Workspace not connected").waitFor();
 });
 
+await check("Health endpoint returns 200", async () => {
+  const response = await page.request.get("http://127.0.0.1:3000/api/health");
+  const body = await response.json();
+  if (response.status() !== 200 || body.status !== "ok") {
+    throw new Error("Health endpoint did not return HTTP 200 with status ok");
+  }
+});
+
 await check("Workspace has no seeded records", async () => {
   for (const [route, heading] of [
     ["/app/purchases", "No purchase records available"],
