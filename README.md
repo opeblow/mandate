@@ -355,6 +355,8 @@ mandate/
 │   │   ├── [slug]/
 │   │   │   └── page.tsx
 │   │   ├── api/
+│   │   │   ├── health/
+│   │   │       └── route.ts
 │   │   │   └── purchases/
 │   │   │       └── evaluate/
 │   │   │           └── route.ts
@@ -477,6 +479,10 @@ Run the audit, lint, type-check, and build before submitting a change. The smoke
 The deterministic helper can be reviewed at `src/server/policies/evaluatePurchase.ts`. Its return value must not be used to authorize payments until callers load and validate trusted server-side records and a complete security model exists.
 
 ## Purchase evaluation API
+
+### `GET /api/health`
+
+Returns HTTP `200` with `{"status":"ok"}` when the application is available. This endpoint checks app availability only; it does not verify a database, authentication, payment service, or purchase-evaluation capability.
 
 ### `POST /api/purchases/evaluate`
 
